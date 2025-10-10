@@ -38,6 +38,7 @@ resource "aws_db_instance" "db_read_replica" {
   storage_type          = "gp2"
   auto_minor_version_upgrade = true
   apply_immediately     = true
+  skip_final_snapshot     = true
 
   vpc_security_group_ids = [var.db_sg_id]
   db_subnet_group_name   = aws_db_subnet_group.db-subnet.name
