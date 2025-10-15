@@ -9,3 +9,4 @@ variable pri_sub_5a_cidr {}
 variable pri_sub_6b_cidr {}
 variable db_username {}
 variable db_password {}
+variable key_name {}

@@ -29,10 +29,6 @@ module "security-group" {
   vpc_id = module.vpc.vpc_id
 }
 
-module "key" {
-  source = "./modules/key"
-}
-
 module "alb" {
   source         = "./modules/alb"
   project_name   = module.vpc.project_name
@@ -47,7 +43,7 @@ module "alb" {
 module "asg" {
   source         = "./modules/asg"
   project_name   = module.vpc.project_name
-  key_name       = module.key.key_name
+  key_name       = var.key_name
   client_sg_id   = module.security-group.client_sg_id
   pub_sub_1a_id = module.vpc.pub_sub_1a_id
   pub_sub_2b_id = module.vpc.pub_sub_2b_id
